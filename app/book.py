@@ -20,6 +20,11 @@ def guess(pages):
     m = max(set(d), key=d.count) if d else None
     return f"IELTS {s} Analysis" + (f" - tháng {int(m[0])}/{m[1]}" if m else "") if n[s] else ""
 
+MONTHS = "january february march april may june july august september october november december".split()
+def has_issue(text, issue):
+    """Kỳ 'tháng-năm' có được ghi trong nội dung không, theo các cách viết thường gặp."""
+    m, y = issue.split("-"); return bool(re.search(rf"(?<!\d)0?{m}\s*[-/.]\s*{y}|tháng\s*0?{m}\s*(năm|[-/,])?\s*{y}|{MONTHS[int(m) - 1]}\w*,?\s*{y}", text, re.I))
+
 def is_cover(im, text):
     """Trang bìa: ít chữ và phần lớn mặt giấy phủ màu. Trang ruột dù ít chữ vẫn có nền trắng."""
     a = np.asarray(im.resize((60, 85))).astype(int); coloured = ((a.min(2) < 235)).mean()

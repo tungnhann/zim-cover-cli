@@ -110,6 +110,7 @@ class DemoProvider:
     name = "demo"
     def status(self): return [{"name": "Chế độ chạy thử (hình mẫu, không gọi AI)", "ok": True, "hint": ""}]
     def json(self, system, user, job=None, image=None, kind="text"):
+        if kind == "title": return {}
         if kind == "inspect": return {"ok": True, "issues": []}
         if kind == "components": return {"components": [{"name": f"Mảng {i}", "desc": "block"} for i in range(1, 5)]}
         if kind == "arrange": return {"name": "Cách xếp mẫu", "why": "", "names": {}, "parts": [{"n": 1, "x": 430, "y": 850, "w": 420}, {"n": 2, "x": 700, "y": 700, "w": 200}, {"n": 3, "x": 150, "y": 1000, "w": 180}, {"n": 4, "x": 640, "y": 960, "w": 160}]}

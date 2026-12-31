@@ -48,12 +48,31 @@ async def guard(req: Request, nxt):
 async def bad(_, e): return Response(json.dumps({"detail": str(e)}, ensure_ascii=False), 400, media_type="application/json")
 
 # ---------- sách ----------
+def series_of(texts):
+    low = " ".join(texts.values()).lower()
+    if "ielts" not in low: return ""  # PTE cũng có Writing Task 1, 2
+    return "speaking" if "speaking" in low else "writing-task-1" if "task 1" in low else "writing-task-2" if "task 2" in low else ""
+
+def read_title(pages):
+    """AI đọc các trang đầu để điền chữ trên bìa. Lỗi hoặc thiếu key thì quay về đếm từ khoá; người dùng luôn xác nhận lại."""
+    used = [p for p in pages if p["used"]]; head = "\n\n".join(f"[trang {p['n']}]\n{p['text'][:2500]}" for p in used[:6])[:9000]
+    try:
+        for _ in range(1 if ai.name == "demo" else 2):  # thỉnh thoảng AI trả về trống, hỏi lại một lần
+            r = ai.json(prompt("title"), "NỘI DUNG:\n" + head, kind="title"); tx = {k: re.sub(r"\s+", " ", str(r.get(k) or "")).strip()[:30] for k in core.LINES}
+            if tx["title"]: break
+        if not tx["title"]: raise ValueError("AI không xác định được tên sách")
+        m = re.fullmatch(r"0?(\d{1,2})\s*[-/]\s*(20\d\d)", tx["issue"]); tx["issue"] = f"{int(m[1])}-{m[2]}" if m and 1 <= int(m[1]) <= 12 else ""
+        if tx["issue"] and not bk.has_issue(head, tx["issue"]): tx["issue"] = ""  # kỳ phải có thật trong sách, không nhận kỳ AI tự nghĩ ra
+        return tx, series_of(tx), "AI đọc các trang đầu: " + str(r.get("why", ""))[:200]
+    except Exception as e:
+        traceback.print_exc(); tx, s = bk.parse_title(bk.guess(pages)); return tx, s, "AI không đọc được nên hệ thống đoán theo từ khoá."
+
 @app.post("/api/books")
 def add_book(file: UploadFile = File(...)):
     data = file.file.read(60_000_001)
     if len(data) > 60_000_000: raise ValueError("File quá lớn (tối đa 60 MB)")
-    id = new(); d = DATA / "books" / id; d.mkdir(); b = bk.read_pdf(data, d); t = bk.guess(b["pages"]); texts, series = bk.parse_title(t)
-    b.update(id=id, name=t, texts=texts, series=series, issue=texts["issue"], source=file.filename); save(d / "book.json", b); return b
+    id = new(); d = DATA / "books" / id; d.mkdir(); b = bk.read_pdf(data, d); texts, series, why = read_title(b["pages"])
+    b.update(id=id, name=" ".join(v for v in texts.values() if v), why=why, texts=texts, series=series, issue=texts["issue"], source=file.filename); save(d / "book.json", b); return b
 
 def refs_for(book):
     """Bìa tham chiếu, LOẠI bìa của chính cuốn đang làm."""
@@ -82,7 +101,7 @@ def create_job(body: dict):
     if not texts["title"]: raise ValueError("Cần có dòng tiêu đề chính")
     # Bộ và kỳ người dùng xác nhận quyết định bìa cũ nào phải loại khỏi thư viện tham chiếu
     if not re.fullmatch(r"(1[0-2]|[1-9])-20\d\d", texts["issue"]) and (texts["issue"] or b["series"]): raise ValueError("Kỳ cần ghi dạng tháng-năm, ví dụ 11-2026")
-    low = " ".join(texts.values()).lower(); b["series"] = "speaking" if "speaking" in low else "writing-task-1" if "task 1" in low else "writing-task-2" if "task 2" in low else ""
+    b["series"] = series_of(texts)
     b["issue"] = texts["issue"]; b["name"] = " ".join(v for v in texts.values() if v); off = set(body.get("skip", []))
     for p in b["pages"]: p["used"] = p["n"] not in off if "skip" in body else p["used"]
     if not any(p["used"] for p in b["pages"]): raise ValueError("Hãy giữ lại ít nhất một trang nội dung")

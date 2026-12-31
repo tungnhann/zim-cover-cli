@@ -57,3 +57,7 @@ Chỉ `app/providers.py`, phần cài đặt và vài dòng chữ trên giao di�
 | Tiền mỗi phương án | khoảng $0.07 | trong gói tháng | trong gói tháng |
 
 Các lượt CLI có lúc chạy song song với lượt khác nên có thể chậm hơn thực tế. Bìa mẫu nằm trong `samples/`.
+
+## Nhận diện tiêu đề khi tải file
+
+AI đọc tối đa 6 trang đầu (đã bỏ trang bìa) và điền 4 dòng chữ, kèm một câu nói rõ dựa vào đâu. Kỳ phát hành chỉ được điền khi tháng-năm đó có thật trong các trang AI đã đọc; không có thì để trống cho người dùng nhập. AI lỗi thì quay về cách đếm từ khoá. Prompt: `prompts/title.md`.
