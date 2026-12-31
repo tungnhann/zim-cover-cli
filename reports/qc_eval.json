@@ -1,0 +1,79 @@
+{
+ "total": 75,
+ "good": 30,
+ "bad": 45,
+ "by": [
+  {
+   "id": "good",
+   "name": "Bìa đúng",
+   "n": 15,
+   "right": 15
+  },
+  {
+   "id": "good_moved",
+   "name": "Bìa đúng, đã đổi bố cục",
+   "n": 15,
+   "right": 15
+  },
+  {
+   "id": "typo",
+   "name": "Sai một ký tự trong chữ",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "case",
+   "name": "Sai hoa/thường",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "space",
+   "name": "Mất dấu cách giữa hai từ",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "missing",
+   "name": "Thiếu một dòng",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "month",
+   "name": "Sai kỳ",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "stray",
+   "name": "Có chữ lạ trong hình",
+   "n": 5,
+   "right": 4
+  },
+  {
+   "id": "stray_iso",
+   "name": "Chữ lạ nằm nghiêng theo phối cảnh",
+   "n": 5,
+   "right": 3
+  },
+  {
+   "id": "cover",
+   "name": "Hình che chữ",
+   "n": 5,
+   "right": 5
+  },
+  {
+   "id": "faint",
+   "name": "Chữ mờ, thiếu tương phản",
+   "n": 5,
+   "right": 4
+  }
+ ],
+ "wrong": [
+  "Có chữ lạ trong hình #2 (bỏ lọt; chữ trên bìa: IELTS / Writing Task 1 / Analysis / 12-2026): mọi kiểm tra đều báo đạt",
+  "Chữ lạ nằm nghiêng theo phối cảnh #1 (bỏ lọt; chữ trên bìa: IELTS / Writing Task 1 / Analysis / 4-2025): mọi kiểm tra đều báo đạt",
+  "Chữ lạ nằm nghiêng theo phối cảnh #3 (bỏ lọt; chữ trên bìa: IELTS / Speaking / Analysis / 10-2025): mọi kiểm tra đều báo đạt",
+  "Chữ mờ, thiếu tương phản #1 (bỏ lọt; chữ trên bìa: IELTS / Writing Task 2 / Analysis / 5-2027): mọi kiểm tra đều báo đạt"
+ ]
+}

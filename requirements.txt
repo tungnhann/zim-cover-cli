@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
+pypdfium2
+rapidocr-onnxruntime
+opencv-python
+httpx  # chỉ cho tools/sync_refs.py

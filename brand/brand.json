@@ -1,0 +1,29 @@
+{
+  "name": "ZIM Academy",
+  "logo": "logo.png",
+  "fonts": {"bold": "fonts/GoogleSans-Bold.ttf", "regular": "fonts/GoogleSans-Regular.ttf"},
+  "text_color": "#ffffff",
+  "canvas": {"w": 1240, "h": 1754},
+  "layout": {
+    "logo": {"x": 81, "y": 101, "h": 18},
+    "title": {"cap": 83, "dy": 0, "font": "bold", "track": 0.012},
+    "sub1": {"cap": 48, "dy": 115, "font": "regular", "track": 0.03},
+    "sub2": {"cap": 48, "dy": 198, "font": "regular", "track": 0.03},
+    "issue": {"cap": 43, "dy": 292, "font": "regular", "track": 0.03},
+    "text_origin": {"x": 81, "y": 188},
+    "limits": {"text_x": [60, 420], "text_y": [150, 760], "text_scale": [0.8, 1.15], "margin_right": 40, "art_w": [360, 820]}
+  },
+  "themes": [
+    {"id": "do", "name": "Đỏ", "from": "#d61d23", "to": "#730101"},
+    {"id": "cam", "name": "Cam", "from": "#f0801f", "to": "#c13619"},
+    {"id": "cam-dat", "name": "Cam đất", "from": "#dc4b20", "to": "#6a1000"},
+    {"id": "xanh-non", "name": "Xanh non", "from": "#8dbb39", "to": "#17611f"},
+    {"id": "xanh-la", "name": "Xanh lá", "from": "#1a9a45", "to": "#003a18"},
+    {"id": "ngoc", "name": "Xanh ngọc", "from": "#02ad9a", "to": "#003f37"},
+    {"id": "duong", "name": "Xanh dương", "from": "#0186c2", "to": "#1a1d6c"},
+    {"id": "cham", "name": "Xanh chàm", "from": "#204893", "to": "#0a1145"},
+    {"id": "tim", "name": "Tím", "from": "#523f9a", "to": "#1b0d3a"},
+    {"id": "hong-do", "name": "Hồng đỏ", "from": "#c4123a", "to": "#7a0418"}
+  ],
+  "style_prompt": "Clean isometric 3D vector-style illustration, 30-degree isometric camera, light from the upper left, crisp geometric shapes, flat shading with subtle gradients, no outlines. Mostly tonal shades of the theme colour plus white, with one or two small warm accent colours. Exactly ONE compact sculptural object that works as a visual metaphor; small details live ON or INSIDE it."
+}
